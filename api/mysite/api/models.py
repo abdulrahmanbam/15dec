@@ -11,3 +11,5 @@ class BlogPost(models.Model):
 
     def __str__(self):
         return self.title
+    def short_content(self):
+        return self.content[:50]  # Return the first 50 characters of the content
