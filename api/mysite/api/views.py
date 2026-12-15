@@ -7,3 +7,9 @@ from .serializers import BlogPostSerializer
 class BlogPostListCreateView(generics.ListCreateAPIView):
     queryset = BlogPost.objects.order_by('-published_date', '-id')
     serializer_class = BlogPostSerializer
+
+
+class BlogPostRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = BlogPost.objects.all()
+    serializer_class = BlogPostSerializer
+    lookup_field = 'pk'
